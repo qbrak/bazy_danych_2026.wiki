@@ -6,7 +6,7 @@ Here is a diagram of the database:
 erDiagram
     Authors {
         int author_id PK
-        string name
+        string name "NOT NULL"
     }
     
     Authorship {
@@ -16,50 +16,50 @@ erDiagram
     
     Books {
         string isbn PK
-        string title
+        string title "NOT NULL"
         int publication_year
         int category_id FK
     }
     
     Categories {
         int category_id PK
-        string category_name
+        string category_name "NOT NULL"
     }
     
     Orders {
         int order_id PK
-        int user_id FK
-        date order_date
+        int user_id FK "NOT NULL"
+        date order_date "NOT NULL"
         date payment_date
         date shipment_date
-        decimal total
-        int status_id FK
+        decimal total "NOT NULL"
+        int status_id FK "NOT NULL"
     }
     
     Order_Items {
-        int order_id FK
-        string isbn FK
-        int quantity
+        int order_id FK "NOT NULL"
+        string isbn FK "NOT NULL"
+        int quantity "NOT NULL"
     }
     
     Users {
         int user_id PK
-        string name
-        string surname
-        string email
+        string name "NOT NULL"
+        string surname "NOT NULL"
+        string email "NOT NULL"
         string phone
-        string password
+        string password "NOT NULL"
     }
     
     Reviews {
         int user_id FK
         string isbn FK
-        int stars
+        int stars "1-5"
     }
     
     Statuses {
         int status_id PK
-        string status_name
+        string status_name "NOT NULL"
     }
 
     Authors ||--o{ Authorship : writes
@@ -72,3 +72,12 @@ erDiagram
     Users ||--o{ Reviews : writes
     Books ||--o{ Reviews : has
 ```
+
+Additionally, we have constraints on statuses:
+| status_id | status_name  |
+|-----------|--------------|
+| 1         | oczekujące   |
+| 2         | w realizacji |
+| 3         | wysłane      |
+| 4         | dostarczone  |
+| 5         | anulowane    |
