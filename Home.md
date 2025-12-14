@@ -32,6 +32,8 @@ erDiagram
     Orders {
         int order_id PK
         int user_id FK "NOT NULL"
+        int shipping_address_id FK "NOT NULL"
+        int billing_address_id FK "NOT_NULL"
         date order_date "NOT NULL"
         date payment_date
         date shipment_date
