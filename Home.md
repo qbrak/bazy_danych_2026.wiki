@@ -98,7 +98,8 @@ erDiagram
 
     Authors ||--o{ Authorship : writes
     Books ||--o{ Authorship : has
-    Categories ||--o{ Books : contains
+    Categories ||--o{ Book_Categories : contains
+    Books ||--o{ Book_Categories : have
     Users ||--o{ Orders : places
     Orders ||--o{ Order_Items : contains
     Orders ||--o{ Addresses : contains
@@ -108,6 +109,7 @@ erDiagram
     Users ||--o{ Addresses : has
     Books ||--o{ Reviews : has
     Books ||--|| Inventory : has
+    
 
 ```
 
