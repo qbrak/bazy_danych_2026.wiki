@@ -1,6 +1,8 @@
 Welcome to the bazy_danych_2026 wiki!
 
-Here is a diagram of the database:
+## Current status
+
+Here is the diagram for the database
 
 ```mermaid
 erDiagram
@@ -81,3 +83,41 @@ Additionally, we have constraints on statuses:
 | 3         | wysłane      |
 | 4         | dostarczone  |
 | 5         | anulowane    |
+
+## Opus 4.5 suggestions
+
+### Missing Tables to Consider
+
+| Table | Purpose |
+|-------|---------|
+| `Addresses` | Shipping/billing addresses for users |
+| `Cart` / `Cart_Items` | Shopping cart before checkout |
+| `Wishlist` | Books users want to buy later |
+| `Publishers` | Book publisher information |
+| `Inventory` | Stock quantity tracking |
+| `Coupons` / `Discounts` | Promotional codes |
+| `Payment_Methods` | Saved payment options |
+
+### Schema Improvements
+
+1. **Books → Categories**: Currently one-to-many. Consider a junction table `Book_Categories` for many-to-many (a book can belong to multiple genres)
+
+2. **Add `price` to Books table** — I don't see it currently
+
+3. **Add `unit_price` to Order_Items** — to capture the price at time of purchase (prices change over time!)
+
+4. **Add `review_text` to Reviews** — allow written reviews, not just stars
+
+5. **Add timestamps everywhere:**
+   ```sql
+   created_at DATETIME NOT NULL
+   updated_at DATETIME
+   ```
+
+6. **Add `is_active` / `soft delete`** — for users and books instead of hard deleting
+
+7. **User email verification:**
+   ```sql
+   email_verified BOOLEAN DEFAULT FALSE
+   ```
+```
