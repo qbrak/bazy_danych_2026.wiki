@@ -21,6 +21,7 @@ erDiagram
         string title "NOT NULL"
         int publication_year
         int category_id FK
+        bool is_active 
     }
     
     Categories {
@@ -46,16 +47,29 @@ erDiagram
     
     Users {
         int user_id PK
+        bool is_active 
         string name "NOT NULL"
         string surname "NOT NULL"
         string email "NOT NULL"
         string phone
         string password "NOT NULL"
     }
-    
+
+    Addresses {
+      int address_id PK
+      int user_id FK
+      string label
+      string street "NOT NULL"
+      string city "NOT NULL"
+      string postal_code 
+      string country
+      bool is_primary
+    }
+
     Reviews {
         int user_id FK
         string isbn FK
+        string reviews_text
         int stars "1-5"
     }
     
@@ -69,9 +83,11 @@ erDiagram
     Categories ||--o{ Books : contains
     Users ||--o{ Orders : places
     Orders ||--o{ Order_Items : contains
+    Orders ||--o{ Addresses : contains
     Books ||--o{ Order_Items : included_in
     Statuses ||--o{ Orders : has
     Users ||--o{ Reviews : writes
+    Users ||--o{ Addresses : has
     Books ||--o{ Reviews : has
 ```
 
@@ -90,7 +106,6 @@ Additionally, we have constraints on statuses:
 
 | Table | Purpose |
 |-------|---------|
-| `Addresses` | Shipping/billing addresses for users |
 | `Cart` / `Cart_Items` | Shopping cart before checkout |
 | `Wishlist` | Books users want to buy later |
 | `Publishers` | Book publisher information |
@@ -106,17 +121,15 @@ Additionally, we have constraints on statuses:
 
 3. **Add `unit_price` to Order_Items** — to capture the price at time of purchase (prices change over time!)
 
-4. **Add `review_text` to Reviews** — allow written reviews, not just stars
-
-5. **Add timestamps everywhere:**
+4. **Add timestamps everywhere:**
    ```sql
    created_at DATETIME NOT NULL
    updated_at DATETIME
    ```
 
-6. **Add `is_active` / `soft delete`** — for users and books instead of hard deleting
+5. **Add `is_active` / `soft delete`** — for users and books instead of hard deleting
 
-7. **User email verification:**
+6. **User email verification:**
    ```sql
    email_verified BOOLEAN DEFAULT FALSE
    ```
