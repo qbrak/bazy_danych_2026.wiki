@@ -16,6 +16,17 @@ erDiagram
         int book_id FK
     }
     
+    Inventory {
+        int inventory_id PK
+        string isbn FK "NOT NULL"
+        int quantity_in_stock "NOT NULL, DEFAULT 0"
+        int quantity_reserved "NOT NULL, DEFAULT 0"
+        int reorder_threshold "DEFAULT 10"
+        decimal unit_cost "purchase price"
+        string location "warehouse/shelf location"
+        date last_restocked
+    }
+    
     Books {
         string isbn PK
         string title "NOT NULL"
@@ -43,7 +54,7 @@ erDiagram
     
     Order_Items {
         int order_id FK "NOT NULL"
-        string isbn FK "NOT NULL"
+        int inventory_id FK "NOT NULL"
         int quantity "NOT NULL"
     }
     
@@ -91,6 +102,8 @@ erDiagram
     Users ||--o{ Reviews : writes
     Users ||--o{ Addresses : has
     Books ||--o{ Reviews : has
+    Books ||--|| Inventory : has
+
 ```
 
 Additionally, we have constraints on statuses:
