@@ -31,10 +31,14 @@ erDiagram
         string isbn PK
         string title "NOT NULL"
         int publication_year
-        int category_id FK
         bool is_active 
     }
     
+    Book_Categories {
+       string isbn FK
+       int category_id FK
+    }
+
     Categories {
         int category_id PK
         string category_name "NOT NULL"
@@ -64,6 +68,7 @@ erDiagram
         string name "NOT NULL"
         string surname "NOT NULL"
         string email "NOT NULL"
+        bool email_verified "NOT NULL, defualt FALSE"
         string phone
         string password "NOT NULL"
     }
@@ -124,28 +129,14 @@ Additionally, we have constraints on statuses:
 | `Cart` / `Cart_Items` | Shopping cart before checkout |
 | `Wishlist` | Books users want to buy later |
 | `Publishers` | Book publisher information |
-| `Inventory` | Stock quantity tracking |
 | `Coupons` / `Discounts` | Promotional codes |
 | `Payment_Methods` | Saved payment options |
 
 ### Schema Improvements
 
-1. **Books → Categories**: Currently one-to-many. Consider a junction table `Book_Categories` for many-to-many (a book can belong to multiple genres)
-
-2. **Add `price` to Books table** — I don't see it currently
-
-3. **Add `unit_price` to Order_Items** — to capture the price at time of purchase (prices change over time!)
-
-4. **Add timestamps everywhere:**
+1. **Add timestamps everywhere:**
    ```sql
    created_at DATETIME NOT NULL
    updated_at DATETIME
    ```
 
-5. **Add `is_active` / `soft delete`** — for users and books instead of hard deleting
-
-6. **User email verification:**
-   ```sql
-   email_verified BOOLEAN DEFAULT FALSE
-   ```
-```
