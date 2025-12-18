@@ -13,25 +13,28 @@ erDiagram
     
     Authorship {
         int author_id FK
-        int book_id FK
+        string isbn FK
     }
     
     Inventory {
         int inventory_id PK
         string isbn FK "NOT NULL"
-        int quantity_in_stock "NOT NULL, DEFAULT 0"
         int quantity_reserved "NOT NULL, DEFAULT 0"
         int reorder_threshold "DEFAULT 10"
         decimal unit_cost "purchase price"
-        string location "warehouse/shelf location"
         date last_restocked
+    }
+
+    Warehouse {
+        int location PK
+        int inventory_id FK
+        int quantity "NOT NULL DEFAULT 0"
     }
     
     Books {
         string isbn PK
         string title "NOT NULL"
         int publication_year
-        bool is_active 
     }
     
     Book_Categories {
@@ -52,11 +55,11 @@ erDiagram
         date order_date "NOT NULL"
         date payment_date
         date shipment_date
-        decimal total "NOT NULL"
         int status_id FK "NOT NULL"
     }
     
     Order_Items {
+        int id PK
         int order_id FK "NOT NULL"
         int inventory_id FK "NOT NULL"
         int quantity "NOT NULL"
@@ -64,7 +67,6 @@ erDiagram
     
     Users {
         int user_id PK
-        bool is_active 
         string name "NOT NULL"
         string surname "NOT NULL"
         string email "NOT NULL"
@@ -76,19 +78,21 @@ erDiagram
     Addresses {
       int address_id PK
       int user_id FK
-      string label
       string street "NOT NULL"
+      int building_nr "NOT NULL"
+      int apartment_nr 
       string city "NOT NULL"
       string postal_code 
       string country
-      bool is_primary
+      bool is_primary "NOT NULL"
     }
 
     Reviews {
+        int review_id PK
         int user_id FK
         string isbn FK
-        string reviews_text
-        int stars "1-5"
+        string review_body
+        int stars "0-5"
     }
     
     Statuses {
@@ -109,6 +113,7 @@ erDiagram
     Users ||--o{ Addresses : has
     Books ||--o{ Reviews : has
     Books ||--|| Inventory : has
+    Inventory ||--|| Warehouse : stored_in
     
 
 ```
