@@ -12,23 +12,23 @@ erDiagram
     }
     
     Authorship {
-        int author_id FK
-        string isbn FK
+        int author_id "FK ON DELETE RESTRICT ON UPDATE CASCADE"
+        string isbn "FK ON DELETE RESTRICT ON UPDATE CASCADE"
     }
     
     Inventory {
         int inventory_id PK
-        string isbn FK "NOT NULL"
-        int quantity_reserved "NOT NULL, DEFAULT 0"
-        int reorder_threshold "DEFAULT 10"
-        decimal unit_cost "purchase price"
+        string isbn "UNIQUE NOT NULL FK ON DELETE RESTRICT ON UPDATE CASCADE"
+        int quantity_reserved "NOT NULL, DEFAULT 0, CHECK >= 0"
+        int reorder_threshold "DEFAULT 10, CHECK >= 0"
+        decimal unit_cost ">= 0"
         date last_restocked
     }
 
     Warehouse {
         int location PK
-        int inventory_id FK
-        int quantity "NOT NULL DEFAULT 0"
+        int inventory_id "FK  ON DELETE RESTRICT ON UPDATE CASCADE"
+        int quantity "NOT NULL DEFAULT 0, >= 0"
     }
     
     Books {
@@ -38,66 +38,66 @@ erDiagram
     }
     
     Book_Categories {
-       string isbn FK
-       int category_id FK
+       string isbn "FK ON DELETE CASCADE ON UPDATE CASCADE"
+       int category_id "FK ON DELETE RESTRICT ON UPDATE CASCADE"
     }
 
     Categories {
         int category_id PK
-        string category_name "NOT NULL"
+        string category_name "NOT NULL UNIQUE"
     }
     
     Orders {
         int order_id PK
-        int user_id FK "NOT NULL"
-        int shipping_address_id FK "NOT NULL"
-        int billing_address_id FK "NOT_NULL"
+        int user_id FK "ON DELETE SET NULL ON UPDATE CASCADE"
+        int shipping_address_id FK "ON DELETE SET NULL ON UPDATE CASCADE"
+        int billing_address_id FK "ON DELETE SET NULL ON UPDATE CASCADE"
         date order_date "NOT NULL"
         date payment_date
         date shipment_date
-        int status_id FK "NOT NULL"
+        int status_id FK "ON DELETE RESTRICT ON UPDATE CASCADE"
     }
     
     Order_Items {
         int id PK
-        int order_id FK "NOT NULL"
-        int inventory_id FK "NOT NULL"
-        int quantity "NOT NULL"
+        int order_id FK "NOT NULL ON DELETE RESTRICT ON UPDATE CASCADE"
+        int inventory_id FK "NOT NULL ON DELETE RESTRICT ON UPDATE CASCADE"
+        int quantity "NOT NULL, > 0"
     }
     
     Users {
         int user_id PK
         string name "NOT NULL"
         string surname "NOT NULL"
-        string email "NOT NULL"
+        string email "NOT NULL UNIQUE"
         bool email_verified "NOT NULL, defualt FALSE"
         string phone
-        string password "NOT NULL"
+        string passhash "NOT NULL"
     }
 
     Addresses {
       int address_id PK
-      int user_id FK
+      int user_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
       string street "NOT NULL"
       int building_nr "NOT NULL"
       int apartment_nr 
       string city "NOT NULL"
-      string postal_code 
-      string country
+      string postal_code "NOT NULL"
+      string country "NOT NULL"
       bool is_primary "NOT NULL"
     }
 
     Reviews {
         int review_id PK
-        int user_id FK
-        string isbn FK
+        int user_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
+        string isbn "NOT NULL FK ON DELETE CASCADE ON UPDATE CASCADE"
         string review_body
-        int stars "0-5"
+        int stars "NOT NULL, >= 0, <= 5"
     }
     
     Statuses {
         int status_id PK
-        string status_name "NOT NULL"
+        string status_name "NOT NULL UNIQUE"
     }
 
     Authors ||--o{ Authorship : writes
@@ -126,24 +126,4 @@ Additionally, we have constraints on statuses:
 | 3         | wysłane      |
 | 4         | dostarczone  |
 | 5         | anulowane    |
-
-## Opus 4.5 suggestions
-
-### Missing Tables to Consider
-
-| Table | Purpose |
-|-------|---------|
-| `Cart` / `Cart_Items` | Shopping cart before checkout |
-| `Wishlist` | Books users want to buy later |
-| `Publishers` | Book publisher information |
-| `Coupons` / `Discounts` | Promotional codes |
-| `Payment_Methods` | Saved payment options |
-
-### Schema Improvements
-
-1. **Add timestamps everywhere:**
-   ```sql
-   created_at DATETIME NOT NULL
-   updated_at DATETIME
-   ```
 
