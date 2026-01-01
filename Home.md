@@ -17,18 +17,18 @@ erDiagram
     }
     
     Inventory {
-        int inventory_id PK
+        int inventory_id "PK"
         string isbn "UNIQUE NOT NULL FK ON DELETE RESTRICT ON UPDATE CASCADE"
         int quantity_reserved "NOT NULL, DEFAULT 0, CHECK >= 0"
         int reorder_threshold "DEFAULT 10, CHECK >= 0"
-        decimal unit_cost ">= 0"
-        date last_restocked
+        decimal unit_cost "CHECK >= 0"
+        timestamp last_restocked
     }
 
     Warehouse {
-        int location PK
-        int inventory_id "FK  ON DELETE RESTRICT ON UPDATE CASCADE"
-        int quantity "NOT NULL DEFAULT 0, >= 0"
+        int location "PK"
+        int inventory_id "FK ON DELETE RESTRICT ON UPDATE CASCADE"
+        int quantity "NOT NULL DEFAULT 0, CHECK >= 0"
     }
     
     Books {
@@ -43,56 +43,56 @@ erDiagram
     }
 
     Categories {
-        int category_id PK
+        int category_id "PK"
         string category_name "NOT NULL UNIQUE"
     }
     
     Orders {
-        int order_id PK
-        int user_id FK "ON DELETE SET NULL ON UPDATE CASCADE"
-        int shipping_address_id FK "ON DELETE SET NULL ON UPDATE CASCADE"
-        int billing_address_id FK "ON DELETE SET NULL ON UPDATE CASCADE"
-        date order_date "NOT NULL"
-        date payment_date
-        date shipment_date
-        int status_id FK "ON DELETE RESTRICT ON UPDATE CASCADE"
+        int order_id "PK"
+        int user_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
+        int shipping_address_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
+        int billing_address_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
+        timestamp order_time "NOT NULL"
+        timestamp payment_time
+        timestamp shipment_time
+        int status_id "FK ON DELETE RESTRICT ON UPDATE CASCADE"
     }
     
     Order_Items {
-        int id PK
-        int order_id FK "NOT NULL ON DELETE RESTRICT ON UPDATE CASCADE"
-        int inventory_id FK "NOT NULL ON DELETE RESTRICT ON UPDATE CASCADE"
+        int id "PK"
+        int order_id "FK NOT NULL ON DELETE RESTRICT ON UPDATE CASCADE"
+        int inventory_id "FK NOT NULL ON DELETE RESTRICT ON UPDATE CASCADE"
         int quantity "NOT NULL, > 0"
     }
     
     Users {
-        int user_id PK
-        string name "NOT NULL"
-        string surname "NOT NULL"
-        string email "NOT NULL UNIQUE"
+        int user_id "PK"
+        varchar(50) name "NOT NULL"
+        varchar(50) surname "NOT NULL"
+        varchar(100) email "NOT NULL UNIQUE"
         bool email_verified "NOT NULL, defualt FALSE"
-        string phone
-        string passhash "NOT NULL"
+        varchar(20) phone
+        char(64) passhash "NOT NULL -- hashed password, always has 64 bytes"
     }
 
     Addresses {
-      int address_id PK
+      int address_id "PK"
       int user_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
-      string street "NOT NULL"
+      varchar(100) street "NOT NULL"
       int building_nr "NOT NULL"
       int apartment_nr 
-      string city "NOT NULL"
-      string postal_code "NOT NULL"
-      string country "NOT NULL"
+      varchar(100) city "NOT NULL"
+      varchar(15) postal_code "NOT NULL"
+      varchar(100) country "NOT NULL"
       bool is_primary "NOT NULL"
     }
 
     Reviews {
-        int review_id PK
+        int review_id "PK"
         int user_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
         string isbn "NOT NULL FK ON DELETE CASCADE ON UPDATE CASCADE"
-        string review_body
-        int stars "NOT NULL, >= 0, <= 5"
+        varchar(2000) review_body "-- varchar limits maximum length"
+        decimal(1) stars "NOT NULL, CHECK 0 <= stars AND stars <= 5"
     }
     
     Statuses {
@@ -118,7 +118,7 @@ erDiagram
 
 ```
 
-Additionally, we have constraints on statuses:
+The enumeration table for statuses will look like this:
 | status_id | status_name  |
 |-----------|--------------|
 | 1         | oczekujące   |
@@ -127,3 +127,4 @@ Additionally, we have constraints on statuses:
 | 4         | dostarczone  |
 | 5         | anulowane    |
 
+The Categories table will be similar
