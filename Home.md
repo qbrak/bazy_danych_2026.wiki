@@ -128,3 +128,14 @@ The enumeration table for statuses will look like this:
 | 5         | anulowane    |
 
 The Categories table will be similar
+
+***
+
+A trigger will be used to ensure that every customer has at most one primary address.
+
+<br/>
+<br/>
+
+<br/>
+
+ 
