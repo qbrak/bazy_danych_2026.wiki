@@ -107,13 +107,14 @@ erDiagram
     Users ||--o{ Orders : places
     Orders ||--o{ Order_Items : contains
     Orders ||--o{ Addresses : contains
-    Books ||--o{ Order_Items : included_in
+    Inventory ||--o{ Order_Items : contains
     Statuses ||--o{ Orders : has
     Users ||--o{ Reviews : writes
     Users ||--o{ Addresses : has
     Books ||--o{ Reviews : has
     Books ||--|| Inventory : has
     Inventory ||--|| Warehouse : stored_in
+
     
 
 ```
