@@ -116,7 +116,17 @@ def get_books():
 
 @app.route('/books/<isbn>', methods=['GET'])
 def get_book(isbn):
-    """Get book with authors, categories, inventory"""
+    """Get book title, publication year and stocked quantity"""
+    pass
+
+@app.route('/books/<isbn>/authors', methods=['GET'])
+def get_book_authors(isbn):
+    """Get all authors of a book"""
+    pass
+
+@app.route('/books/<isbn>/categories', methods=['GET'])
+def get_book_categories(isbn):
+    """Get all categories that the book is in"""
     pass
 
 
