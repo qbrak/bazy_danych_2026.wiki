@@ -107,7 +107,11 @@ def update_address(address_id):
 
 @app.route('/books', methods=['GET'])
 def get_books():
-    """List all books. Filters: ?search=, ?category_id=, ?author_id="""
+    """
+    List all books. Filters: ?title=, ?category_id=, ?author_id=
+
+    Setting search will find all books that contain given string in their title.
+    """
     pass
 
 @app.route('/books/<isbn>', methods=['GET'])
