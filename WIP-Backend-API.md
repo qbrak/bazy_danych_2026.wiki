@@ -144,7 +144,7 @@ def update_inventory(inventory_id):
 # WAREHOUSE
 # =============================================================================
 
-@app.route('/inventory/<int:inventory_id>', methods=['PATCH'])
+@app.route('/inventory/<int:inventory_id>', methods=['GET'])
 def get_warehouse(inventory_id):
     """List all warehouse locations where this inventory is kept, including the stocked quantity"""
     pass
