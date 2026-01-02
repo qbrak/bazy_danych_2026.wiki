@@ -126,8 +126,12 @@ def get_book(isbn):
 
 @app.route('/inventory', methods=['GET'])
 def get_inventory():
-    """List all inventory. Filter: ?low_stock=true"""
-    """ This should be already split by warehouse location !!! """
+    """List all inventory. Filter: ?low_stock=true
+
+    This contains stock summed from all warehouse locations.
+    To see all locations and how much stock is in each of them access the
+    /warehouse/<int:inventory_id> endpoint
+    """
     pass
 
 @app.route('/inventory/<int:inventory_id>', methods=['PATCH'])
@@ -135,6 +139,15 @@ def update_inventory(inventory_id):
     """Update: quantity_reserved, reorder_threshold, unit_cost, last_restocked"""
     pass
 
+
+# =============================================================================
+# WAREHOUSE
+# =============================================================================
+
+@app.route('/inventory/<int:inventory_id>', methods=['PATCH'])
+def get_warehouse(inventory_id):
+    """List all warehouse locations where this inventory is kept, including the stocked quantity"""
+    pass
 
 # =============================================================================
 # STATUSES
