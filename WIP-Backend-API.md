@@ -116,7 +116,11 @@ def get_books():
 
 @app.route('/books/<isbn>', methods=['GET'])
 def get_book(isbn):
-    """Get book title, publication year and stocked quantity"""
+    """Get book title, publication year, inventory id and stocked quantity
+    
+    This uses LEFT OUTER JOIN, so if the book is not stocked,
+    the latter values will be NULL
+    """
     pass
 
 @app.route('/books/<isbn>/authors', methods=['GET'])
