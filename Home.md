@@ -132,7 +132,8 @@ The Categories table will be similar
 
 ***
 
-A trigger will be used to ensure that every customer has at most one primary address.
+Triggers will be used to ensure that every customer has at most one primary address,
+and that the adresses used in order belong to the user that made the order.
 
 <br/>
 <br/>
