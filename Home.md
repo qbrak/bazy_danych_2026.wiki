@@ -8,7 +8,8 @@ Here is the diagram for the database
 erDiagram
     Authors {
         int author_id PK
-        string name "NOT NULL"
+        varchar(50) name "NOT NULL"
+        varchar(50) surname "NOT NULL"
     }
     
     Authorship {
@@ -49,13 +50,13 @@ erDiagram
     
     Orders {
         int order_id "PK"
-        int user_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
         int shipping_address_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
         int billing_address_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
         timestamp order_time "NOT NULL"
         timestamp payment_time
         timestamp shipment_time
         int status_id "FK ON DELETE RESTRICT ON UPDATE CASCADE"
+        comment _TRIGGER_CONTRAINT "check user_id consistency for shipping and billing address"
     }
     
     Order_Items {
@@ -104,7 +105,6 @@ erDiagram
     Books ||--o{ Authorship : has
     Categories ||--o{ Book_Categories : contains
     Books ||--o{ Book_Categories : have
-    Users ||--o{ Orders : places
     Orders ||--o{ Order_Items : contains
     Orders ||--o{ Addresses : contains
     Inventory ||--o{ Order_Items : contains
