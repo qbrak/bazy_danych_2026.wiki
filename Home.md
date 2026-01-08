@@ -86,6 +86,8 @@ erDiagram
       varchar(15) postal_code "NOT NULL"
       varchar(100) country "NOT NULL"
       bool is_primary "NOT NULL"
+      comment _TRIGGER_CONTRAINT "check at most one address_id is primary for each user"
+
     }
 
     Reviews {
