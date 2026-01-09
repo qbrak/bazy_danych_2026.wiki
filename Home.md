@@ -22,7 +22,6 @@ erDiagram
         string isbn "UNIQUE NOT NULL FK ON DELETE RESTRICT ON UPDATE CASCADE"
         int quantity_reserved "NOT NULL, DEFAULT 0, CHECK >= 0"
         int reorder_threshold "DEFAULT 10, CHECK >= 0"
-        decimal unit_cost "CHECK >= 0"
         timestamp last_restocked
     }
 
@@ -58,11 +57,20 @@ erDiagram
         int status_id "FK ON DELETE RESTRICT ON UPDATE CASCADE"
         comment _TRIGGER_CONTRAINT "check user_id consistency for shipping and billing address"
     }
+
+    Prices {
+        price_id    "INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY"
+        isbn        "TEXT NOT NULL REFERENCES books(isbn)"
+        unit_price  "DECIMAL(7, 2) NOT NULL"
+        valid_from  "TIMESTAMP NOT NULL DEFAULT NOW()"
+        valid_until "TIMESTAMP,  -- NULL means current"
+    }
     
     Order_Items {
         int id "PK"
         int order_id "FK NOT NULL ON DELETE RESTRICT ON UPDATE CASCADE"
         int inventory_id "FK NOT NULL ON DELETE RESTRICT ON UPDATE CASCADE"
+        int price_id   "FK NOT NULL ON DELETE RESTRICT ON UPDATE CASCADE"
         int quantity "NOT NULL, > 0"
     }
     
@@ -108,6 +116,7 @@ erDiagram
     Categories ||--o{ Book_Categories : contains
     Books ||--o{ Book_Categories : have
     Orders ||--o{ Order_Items : contains
+    Prices ||--|| Order_Items : has
     Orders ||--o{ Addresses : contains
     Inventory ||--o{ Order_Items : contains
     Statuses ||--o{ Orders : has
