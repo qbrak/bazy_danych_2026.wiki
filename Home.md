@@ -59,11 +59,11 @@ erDiagram
     }
 
     Prices {
-        price_id    "INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY"
-        isbn        "TEXT NOT NULL REFERENCES books(isbn)"
-        unit_price  "DECIMAL(7, 2) NOT NULL"
-        valid_from  "TIMESTAMP NOT NULL DEFAULT NOW()"
-        valid_until "TIMESTAMP,  -- NULL means current"
+        int price_id    "INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY"
+        string isbn        "TEXT NOT NULL REFERENCES books(isbn)"
+        decimal unit_price  "DECIMAL(7, 2) NOT NULL"
+        timestamp valid_from  "TIMESTAMP NOT NULL DEFAULT NOW()"
+        timestamp valid_until "TIMESTAMP,  -- NULL means current"
     }
     
     Order_Items {
