@@ -103,6 +103,7 @@ erDiagram
         int user_id "FK ON DELETE SET NULL ON UPDATE CASCADE"
         string isbn "NOT NULL FK ON DELETE CASCADE ON UPDATE CASCADE"
         varchar(2000) review_body "-- varchar limits maximum length"
+        timestamp review_date "NOT NULL"
         decimal(1) stars "NOT NULL, CHECK 0 <= stars AND stars <= 5"
     }
     
