@@ -147,9 +147,20 @@ The Categories table will be similar
 Triggers will be used to ensure that every customer has at most one primary address,
 and that the adresses used in order belong to the user that made the order.
 
+
+## Current Project Code Statistics (excluding SQL files) as of 2026 Jan 19th
+
+| File Type | Lines |
+|-----------|------:|
+| JavaScript (.js) | 2,660 |
+| Python (.py) | 1,648 |
+| CSS (.css) | 1,462 |
+| HTML (.html) | 310 |
+| **Total** | **6,080** |
 <br/>
 <br/>
 
 <br/>
+
 
  
